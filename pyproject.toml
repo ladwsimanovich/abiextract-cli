@@ -1,0 +1,10 @@
+[project]
+name = "abiextract-cli"
+version = "0.1.0"
+description = "Extract function selectors and event topics from ABI JSON"
+authors = [{ name = "Mason Dawson" }]
+requires-python = ">=3.10"
+
+[tool.setuptools]
+py-modules = ["abiextract", "abi_core", "keccak"]
+package-dir = { "" = "src" }
