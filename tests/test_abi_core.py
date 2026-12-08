@@ -54,6 +54,19 @@ class SignatureTest(unittest.TestCase):
             {'type': 'tuple[]', 'components': [{'type': 'address'}]}]}
         self.assertEqual(signature(entry), 'batch((address)[])')
 
+    def test_fixed_size_tuple_array(self):
+        entry = {'type': 'function', 'name': 'settle', 'inputs': [
+            {'type': 'tuple[2]', 'components': [
+                {'type': 'address'}, {'type': 'uint96'}]}]}
+        self.assertEqual(signature(entry), 'settle((address,uint96)[2])')
+
+    def test_nested_tuple_component(self):
+        entry = {'type': 'function', 'name': 'route', 'inputs': [
+            {'type': 'tuple', 'components': [
+                {'type': 'tuple', 'components': [{'type': 'address'}]},
+                {'type': 'bytes'}]}]}
+        self.assertEqual(signature(entry), 'route(((address),bytes))')
+
 
 class CollectTest(unittest.TestCase):
     def test_skips_constructor(self):
